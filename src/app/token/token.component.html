@@ -1,0 +1,152 @@
+<div class="verification-page">
+
+  <!-- Fondo decorativo -->
+  <div class="background-light background-light-left"></div>
+  <div class="background-light background-light-right"></div>
+
+  <!-- Contenedor -->
+  <div class="verification-container">
+
+    <!-- Halo -->
+    <div class="card-halo"></div>
+
+    <!-- Tarjeta -->
+    <div class="verification-card">
+
+      <!-- Línea superior -->
+      <div class="card-top-line"></div>
+      <div class="card-shine"></div>
+
+      <!-- Encabezado -->
+      <div class="verification-header">
+
+        <!-- Icono -->
+        <div class="verification-icon-wrapper">
+
+          <div class="icon-halo"></div>
+
+          <div class="verification-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+        </div>
+
+        <!-- Título -->
+        <h1>Verificación de acceso</h1>
+
+        <!-- Descripción -->
+        <p>
+          Ingresa el código de verificación enviado a tu medio de acceso.
+        </p>
+
+      </div>
+
+      <!-- Formulario -->
+      <form
+        (ngSubmit)="verificarToken()"
+        class="verification-form">
+
+        <!-- Código -->
+        <div class="form-group">
+
+          <label for="codigo">
+            Código de verificación
+          </label>
+
+          <div class="code-input-wrapper">
+
+            <div class="input-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+
+            <input
+              id="codigo"
+              type="text"
+              [(ngModel)]="codigo"
+              name="codigo"
+              required
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="Ej. 123456"
+              class="code-input">
+
+          </div>
+
+          <!-- Seguridad -->
+          <div class="security-message">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>
+              Código de verificación seguro
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- Error -->
+        <div
+          *ngIf="errorMensaje"
+          class="error-message">
+
+          <i class="fa-solid fa-circle-exclamation"></i>
+
+          <span>
+            {{ errorMensaje }}
+          </span>
+
+        </div>
+
+        <!-- Botón -->
+        <button
+          type="submit"
+          [disabled]="loading || !codigo"
+          class="verify-button">
+
+          <i
+            *ngIf="loading"
+            class="fa-solid fa-spinner fa-spin">
+          </i>
+
+          <i
+            *ngIf="!loading"
+            class="fa-solid fa-circle-check">
+          </i>
+
+          <span>
+            {{
+              loading
+                ? 'Verificando...'
+                : 'Verificar código'
+            }}
+          </span>
+
+        </button>
+
+      </form>
+
+      <!-- Reenviar -->
+      <div class="resend-section">
+
+        <p>
+          ¿No recibiste el código?
+
+          <button
+            type="button"
+            (click)="reenviarCodigo()"
+            class="resend-button">
+
+            Reenviar código
+
+          </button>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

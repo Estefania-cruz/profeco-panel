@@ -1,0 +1,621 @@
+<div class="correo-view">
+
+  <div class="app-shell">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+    <aside class="app-sidebar">
+
+      <div>
+
+        <!-- LOGO -->
+        <div class="sidebar-header">
+
+          <div class="logo-icon">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+
+          <div class="logo-text">
+            <strong>EFECTIVALE</strong>
+            <span>GESTIÓN</span>
+          </div>
+
+        </div>
+
+
+        <!-- NAVEGACIÓN -->
+        <nav class="sidebar-nav">
+
+          <!-- DASHBOARD -->
+          <a
+            routerLink="/dashboard"
+            class="nav-item"
+          >
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard General</span>
+          </a>
+
+
+          <!-- PROFECO -->
+          <a
+            routerLink="/profeco"
+            class="nav-item"
+          >
+            <i class="fa-solid fa-file-zipper"></i>
+            <span>PROFECO ZIP</span>
+          </a>
+
+
+          <!-- DESBLOQUEO -->
+          <a
+            routerLink="/desbloqueo"
+            class="nav-item"
+          >
+            <i class="fa-solid fa-unlock"></i>
+            <span>Desbloqueo</span>
+          </a>
+
+
+          <!-- BLOQUEO -->
+          <a
+            routerLink="/bloqueo"
+            class="nav-item"
+          >
+            <i class="fa-solid fa-lock"></i>
+            <span>Bloqueo</span>
+          </a>
+
+
+          <!-- MATCH -->
+          <a
+            routerLink="/match"
+            class="nav-item"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>MATCH Inteligente</span>
+          </a>
+
+
+          <!-- CORREO ACTIVO -->
+          <a
+            routerLink="/correo"
+            class="nav-item active"
+          >
+            <i class="fa-solid fa-envelope"></i>
+            <span>Enviar Correo</span>
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- =====================================================
+           FOOTER SIDEBAR
+           ===================================================== -->
+      <div class="sidebar-footer">
+
+        <div class="webhook-status">
+
+          <span class="status-dot"></span>
+
+          <span>
+            n8n Webhook:
+            <strong>Online</strong>
+          </span>
+
+        </div>
+
+
+        <button
+          type="button"
+          (click)="logout()"
+          class="logout-button"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+    <div class="main-pane">
+
+
+      <!-- =====================================================
+           HEADER
+           ===================================================== -->
+      <header class="top-header">
+
+        <div class="header-title">
+
+          <div class="title-line"></div>
+
+          <div>
+
+            <h1>
+              Envío de Correo
+            </h1>
+
+            <p>
+              Automatización de comunicaciones y reportes corporativos
+            </p>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- =====================================================
+           CONTENIDO
+           ===================================================== -->
+      <main class="content-scroll">
+
+
+        <!-- ===================================================
+             INFORMACIÓN DEL MÓDULO
+             =================================================== -->
+        <section class="info-card">
+
+          <div class="section-header">
+
+            <div class="section-icon">
+
+              <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Envío corporativo automatizado
+              </h2>
+
+              <p>
+                Administración y envío de solicitudes oficiales mediante correo corporativo.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="info-content">
+
+            <div class="info-item">
+
+              <div class="info-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+
+              <div>
+
+                <strong>
+                  Solicitudes oficiales
+                </strong>
+
+                <span>
+                  Permite enviar solicitudes de bloqueo, desbloqueo y nuevos profeco.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+              <div class="info-icon">
+                <i class="fa-solid fa-file-excel"></i>
+              </div>
+
+              <div>
+
+                <strong>
+                  Archivos automáticos
+                </strong>
+
+                <span>
+                  Los archivos generados por SELIA AI pueden enviarse como parte de la comunicación.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+              <div class="info-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+
+              <div>
+
+                <strong>
+                  Trazabilidad
+                </strong>
+
+                <span>
+                  Los envíos quedan registrados para facilitar el seguimiento y auditoría.
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ===================================================
+             CONFIGURACIÓN DEL CORREO
+             =================================================== -->
+        <section class="mail-card">
+
+
+          <!-- HEADER -->
+          <div class="section-header">
+
+            <div class="section-icon">
+
+              <i class="fa-solid fa-envelope-open-text"></i>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Configuración del correo
+              </h2>
+
+              <p>
+                Ingresa los datos de la comunicación que deseas enviar.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- FORMULARIO -->
+          <form
+            (ngSubmit)="enviarCorreo()"
+            class="mail-form"
+          >
+
+
+            <!-- DESTINATARIO -->
+            <div class="form-group">
+
+              <label for="destinatario">
+                Destinatario
+              </label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                  id="destinatario"
+                  type="email"
+                  [(ngModel)]="correo.destinatario"
+                  name="destinatario"
+                  placeholder="infraestructura@efectivale.com"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- CC -->
+            <div class="form-group">
+
+              <label for="cc">
+                Copia (CC)
+              </label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-users"></i>
+
+                <input
+                  id="cc"
+                  type="text"
+                  [(ngModel)]="correo.cc"
+                  name="cc"
+                  placeholder="supervisor@efectivale.com"
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- CCO -->
+            <div class="form-group">
+
+              <label for="cco">
+                Copia oculta (CCO)
+              </label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-user-secret"></i>
+
+                <input
+                  id="cco"
+                  type="text"
+                  [(ngModel)]="correo.cco"
+                  name="cco"
+                  placeholder="auditoria@efectivale.com"
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- ASUNTO -->
+            <div class="form-group">
+
+              <label for="asunto">
+                Asunto
+              </label>
+
+              <div class="input-wrapper">
+
+                <i class="fa-solid fa-heading"></i>
+
+                <input
+                  id="asunto"
+                  type="text"
+                  [(ngModel)]="correo.asunto"
+                  name="asunto"
+                  placeholder="Solicitud de procesamiento SELIA"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+
+            <!-- MENSAJE -->
+            <div class="form-group full-width">
+
+              <label for="mensaje">
+                Mensaje
+              </label>
+
+              <div class="textarea-wrapper">
+
+                <i class="fa-solid fa-message"></i>
+
+                <textarea
+                  id="mensaje"
+                  rows="7"
+                  [(ngModel)]="correo.mensaje"
+                  name="mensaje"
+                  placeholder="Escribe el mensaje corporativo..."
+                ></textarea>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ARCHIVOS AUTOMÁTICOS
+                 ================================================= -->
+         <div class="files-section full-width">
+
+  <div class="files-section-header">
+
+    <div class="files-section-icon">
+
+      <i class="fa-solid fa-paperclip"></i>
+
+    </div>
+
+    <div>
+
+      <h3>
+        Archivos automáticos
+      </h3>
+
+      <p>
+        Archivos generados automáticamente por SELIA AI.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="automatic-files">
+
+    <div class="automatic-file">
+
+      <i class="fa-solid fa-file-excel"></i>
+
+      <span>
+        BLOQUEO.xlsx
+      </span>
+
+    </div>
+
+
+    <div class="automatic-file">
+
+      <i class="fa-solid fa-file-excel"></i>
+
+      <span>
+        DESBLOQUEO.xlsx
+      </span>
+
+    </div>
+
+
+    <div class="automatic-file">
+
+      <i class="fa-solid fa-file-excel"></i>
+
+      <span>
+        PROFECO_EFV_NUEVOS.csv
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+            <!-- =================================================
+                 ARCHIVOS ADICIONALES
+                 ================================================= -->
+            <div class="files-section full-width">
+
+              <div class="files-section-header">
+
+                <div class="files-section-icon">
+
+                  <i class="fa-solid fa-folder-plus"></i>
+
+                </div>
+
+                <div>
+
+                  <h3>
+                    Adjuntar archivos adicionales
+                  </h3>
+
+                  <p>
+                    Selecciona uno o varios archivos para incluirlos en el correo.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <div class="additional-files">
+
+                <input
+                  id="additionalFiles"
+                  type="file"
+                  multiple
+                  (change)="seleccionarArchivos($event)"
+                />
+
+                <label
+                  for="additionalFiles"
+                  class="file-select-button"
+                >
+
+                  <i class="fa-solid fa-file-arrow-up"></i>
+
+                  <span>
+                    Seleccionar archivos
+                  </span>
+
+                </label>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BOTÓN ENVIAR
+                 ================================================= -->
+            <div class="form-actions full-width">
+
+              <button
+                type="submit"
+                class="send-button"
+                [disabled]="loading"
+              >
+
+                <i
+                  class="fa-solid fa-spinner fa-spin"
+                  *ngIf="loading"
+                ></i>
+
+                <i
+                  class="fa-solid fa-paper-plane"
+                  *ngIf="!loading"
+                ></i>
+
+                <span>
+                  {{ loading ? 'Enviando correo...' : 'Enviar correo' }}
+                </span>
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+
+        <!-- ===================================================
+             ESTADO DEL ENVÍO
+             =================================================== -->
+        <section
+          class="status-card"
+          *ngIf="estadoEnvio"
+        >
+
+          <div class="status-header">
+
+            <div class="status-icon">
+
+              <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div>
+
+              <h2>
+                Estado del envío
+              </h2>
+
+              <p>
+                Resultado de la operación realizada.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="status-message">
+
+            {{ estadoEnvio }}
+
+          </div>
+
+        </section>
+
+
+      </main>
+
+    </div>
+
+  </div>
+
+</div>

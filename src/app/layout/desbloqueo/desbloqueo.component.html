@@ -1,0 +1,444 @@
+<div class="desbloqueo-view">
+
+  <div class="app-shell">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+    <aside
+      class="app-sidebar"
+      [ngClass]="menuOpen ? 'sidebar-visible' : 'sidebar-hidden'">
+
+      <div>
+
+        <!-- LOGO -->
+        <div class="sidebar-header">
+
+          <div class="logo-icon">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+
+          <div class="logo-text">
+            <strong>EFECTIVALE</strong>
+            <span>GESTIÓN</span>
+          </div>
+
+        </div>
+
+
+        <!-- NAVEGACIÓN -->
+        <nav class="sidebar-nav">
+
+          <!-- DASHBOARD -->
+          <a
+            routerLink="/dashboard"
+            class="nav-item">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            <span>
+              Dashboard General
+            </span>
+
+          </a>
+
+
+          <!-- PROFECO -->
+          <a
+            routerLink="/profeco"
+            class="nav-item">
+
+            <i class="fa-solid fa-file-zipper"></i>
+
+            <span>
+              PROFECO ZIP
+            </span>
+
+          </a>
+
+
+          <!-- DESBLOQUEO ACTIVO -->
+          <a
+            routerLink="/desbloqueo"
+            class="nav-item active">
+
+            <i class="fa-solid fa-unlock"></i>
+
+            <span>
+              Desbloqueo
+            </span>
+
+          </a>
+
+
+          <!-- BLOQUEO -->
+          <a
+            routerLink="/bloqueo"
+            class="nav-item">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <span>
+              Bloqueo
+            </span>
+
+          </a>
+
+
+          <!-- MATCH -->
+          <a
+            routerLink="/match"
+            class="nav-item">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            <span>
+              MATCH Inteligente
+            </span>
+
+          </a>
+
+
+          <!-- <a routerLink="/correo" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Enviar Correo</span>
+        </a>-->
+
+        </nav>
+
+      </div>
+
+
+      <!-- =====================================================
+           FOOTER SIDEBAR
+           ===================================================== -->
+      <div class="sidebar-footer">
+
+        <div class="webhook-status">
+
+          <span class="status-dot"></span>
+
+          <span>
+            n8n Webhook:
+            <strong>Online</strong>
+          </span>
+
+        </div>
+
+
+        <button
+          type="button"
+          (click)="logout()"
+          class="logout-button">
+
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          <span>
+            Cerrar Sesión
+          </span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+    <div class="main-pane">
+
+
+      <!-- =====================================================
+           HEADER
+           ===================================================== -->
+      <header class="top-header">
+
+        <div class="header-title">
+
+          <div class="title-line"></div>
+
+          <div>
+
+            <h1>
+              Gestión de Desbloqueos
+            </h1>
+
+            <p>
+              Administración y registro de solicitudes de desbloqueo en Google Drive
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- EXPORTAR -->
+        <button
+          type="button"
+          (click)="exportarExcel()"
+          class="export-button">
+
+          <i class="fa-solid fa-file-excel"></i>
+
+          <span>
+            Exportar Excel
+          </span>
+
+        </button>
+
+      </header>
+
+
+      <!-- =====================================================
+           CONTENIDO
+           ===================================================== -->
+      <main class="content-scroll">
+
+
+        <!-- ===================================================
+     FORMULARIO
+     =================================================== -->
+<section class="request-card">
+  <!-- HEADER DEL FORMULARIO -->
+  <div class="section-header">
+    <div class="section-icon">
+      <i class="fa-solid fa-unlock"></i>
+    </div>
+
+    <div class="section-heading-text">
+      <h2>Registrar Nueva Solicitud de Desbloqueo</h2>
+      <p>
+        Ingresa los datos para registrar el desbloqueo directamente en Google Drive.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <form
+    (ngSubmit)="guardarSolicitud()"
+    class="request-form"
+  >
+    <!-- TELÉFONO -->
+    <div class="form-group">
+      <label for="telefono">Teléfono</label>
+      <input
+        id="telefono"
+        type="text"
+        [(ngModel)]="telefono"
+        name="telefono"
+        (input)="validarLongitud()"
+        required
+        autocomplete="off"
+        placeholder="Ej. 5512345678"
+      />
+    </div>
+
+    <!-- COMENTARIO -->
+    <div class="form-group">
+      <label for="comentario">Comentario</label>
+      <input
+        id="comentario"
+        type="text"
+        [(ngModel)]="comentario"
+        name="comentario"
+        required
+        autocomplete="off"
+        placeholder="Escribe el comentario"
+      />
+    </div>
+
+    <!-- BLOQUEADO -->
+    <div class="form-group">
+      <label for="bloqueado">Bloqueado</label>
+      <input
+        id="bloqueado"
+        type="text"
+        [(ngModel)]="bloqueado"
+        name="bloqueado"
+        required
+        autocomplete="off"
+        placeholder="Ej. No / Sí"
+      />
+    </div>
+
+    <!-- GUARDAR -->
+    <div class="form-button">
+      <button
+        type="submit"
+        class="primary-button"
+      >
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Guardar Solicitud</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- ===================================================
+     TABLA DE REGISTROS
+     =================================================== -->
+<!-- ===================================================
+     TABLA DE REGISTROS
+     =================================================== -->
+<section class="requests-card">
+  <div class="requests-header">
+    <div>
+      <h2>Solicitudes de Desbloqueo Registradas</h2>
+      <p>
+        Total de elementos: <strong>{{ solicitudes.length | number }}</strong>
+      </p>
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="requests-counter" title="Total de solicitudes registradas">
+      <i class="fa-solid fa-unlock"></i>
+      <span>{{ solicitudes.length | number }}</span>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th class="col-index">#</th>
+          <th>Número</th>
+          <th>Comentario</th>
+          <th class="col-center">Bloqueado</th>
+          <th>Fecha Solicitud</th>
+          <th class="col-center">Largo</th>
+          <th class="actions-header">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- REGISTROS PAGINADOS -->
+        <tr *ngFor="let item of solicitudesPaginadas; let i = index">
+          <td class="row-number col-index">
+            {{ (paginaActualSolicitudes - 1) * registrosPorPaginaSolicitudes + i + 1 }}
+          </td>
+          <td class="phone-cell">
+            {{ item.numero }}
+          </td>
+          <td class="justification-cell">
+            {{ item.comentario }}
+          </td>
+          <td class="blocked-cell col-center">
+            <span
+              class="status-pill"
+              [class.is-blocked]="(item.bloqueado?.toString() ?? '').toLowerCase() === 'sí' || (item.bloqueado?.toString() ?? '').toLowerCase() === 'si'"
+              [class.is-unblocked]="(item.bloqueado?.toString() ?? '').toLowerCase() === 'no'"
+            >
+              {{ item.bloqueado }}
+            </span>
+          </td>
+          <td class="updated-date">
+            {{
+              item.fechaSolicitud && item.fechaSolicitud !== 'N/A'
+                ? (item.fechaSolicitud | date:'dd/MM/yyyy HH:mm')
+                : 'N/A'
+            }}
+          </td>
+          <td class="length-cell col-center">
+            <span class="length-badge">{{ item.largo }}</span>
+          </td>
+
+          <!-- ACCIONES -->
+          <td class="actions-cell">
+            <div class="action-group">
+              <button type="button" (click)="editar(item)" class="edit-button">
+                <i class="fa-solid fa-pen"></i>
+                <span>Editar</span>
+              </button>
+              <button type="button" (click)="eliminar(item.idBloqueo)" class="delete-button">
+                <i class="fa-solid fa-trash"></i>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- SIN REGISTROS -->
+        <tr *ngIf="solicitudes.length === 0">
+          <td colspan="7" class="empty-state">
+            <div class="empty-icon">
+              <i class="fa-solid fa-inbox"></i>
+            </div>
+            <strong>No hay solicitudes registradas</strong>
+            <span>Las solicitudes de desbloqueo de Google Drive aparecerán aquí.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Paginación Profesional -->
+    <div class="pagination-footer" *ngIf="solicitudes.length > 0">
+      <span class="pagination-info">
+        Mostrando
+        <strong>{{ (paginaActualSolicitudes - 1) * registrosPorPaginaSolicitudes + 1 }}</strong>
+        a
+        <strong>{{ mathMin(paginaActualSolicitudes * registrosPorPaginaSolicitudes, solicitudes.length) }}</strong>
+        de
+        <strong>{{ solicitudes.length | number }}</strong>
+        registros
+      </span>
+
+      <div class="pagination-controls">
+        <button
+          type="button"
+          (click)="cambiarPaginaSolicitudes(1)"
+          [disabled]="paginaActualSolicitudes === 1"
+          class="page-btn"
+          title="Primera"
+        >
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+        <button
+          type="button"
+          (click)="cambiarPaginaSolicitudes(paginaActualSolicitudes - 1)"
+          [disabled]="paginaActualSolicitudes === 1"
+          class="page-btn"
+          title="Anterior"
+        >
+          <i class="fa-solid fa-angle-left"></i>
+        </button>
+
+        <button
+          type="button"
+          *ngFor="let p of obtenerPaginasVisiblesSolicitudes()"
+          (click)="cambiarPaginaSolicitudes(p)"
+          [class.active]="p === paginaActualSolicitudes"
+          class="page-btn number-btn"
+        >
+          {{ p }}
+        </button>
+
+        <button
+          type="button"
+          (click)="cambiarPaginaSolicitudes(paginaActualSolicitudes + 1)"
+          [disabled]="paginaActualSolicitudes === totalPaginasSolicitudes"
+          class="page-btn"
+          title="Siguiente"
+        >
+          <i class="fa-solid fa-angle-right"></i>
+        </button>
+        <button
+          type="button"
+          (click)="cambiarPaginaSolicitudes(totalPaginasSolicitudes)"
+          [disabled]="paginaActualSolicitudes === totalPaginasSolicitudes"
+          class="page-btn"
+          title="Última"
+        >
+          <i class="fa-solid fa-angles-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+      </main>
+
+    </div>
+
+  </div>
+
+</div>

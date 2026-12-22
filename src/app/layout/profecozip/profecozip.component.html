@@ -1,0 +1,226 @@
+<div class="profeco-view">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar" [ngClass]="menuOpen ? 'sidebar-visible' : 'sidebar-hidden'">
+      <div>
+        <div class="sidebar-header">
+          <div class="logo-icon">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div class="logo-text">
+            <strong>EFECTIVALE</strong>
+            <span>GESTIÓN</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a routerLink="/dashboard" class="nav-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard General</span>
+          </a>
+
+          <a routerLink="/profeco" class="nav-item active">
+            <i class="fa-solid fa-file-zipper"></i>
+            <span>PROFECO ZIP</span>
+          </a>
+
+          <a routerLink="/desbloqueo" class="nav-item">
+            <i class="fa-solid fa-unlock"></i>
+            <span>Desbloqueo</span>
+          </a>
+
+          <a routerLink="/bloqueo" class="nav-item">
+            <i class="fa-solid fa-lock"></i>
+            <span>Bloqueo</span>
+          </a>
+
+          <a routerLink="/match" class="nav-item">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>MATCH Inteligente</span>
+          </a>
+
+         <!-- <a routerLink="/correo" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Enviar Correo</span>
+        </a>-->
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="webhook-status">
+          <span class="status-dot"></span>
+          <span>n8n Webhook: <strong>Online</strong></span>
+        </div>
+        <button type="button" (click)="logout()" class="logout-button">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-pane">
+
+      <header class="top-header">
+        <div class="header-title">
+          <div class="title-line"></div>
+          <div>
+            <h1>Gestión de Archivos PROFECO (Google Drive)</h1>
+            <p>Administración, actualización y descompresión directa en la nube</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+
+        <!-- 1. REEMPLAZAR ARCHIVO GENERAL -->
+        <section class="upload-card">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div>
+              <h2>Reemplazar Archivo General PUTTY</h2>
+              <p>Selecciona un archivo para incorporarlo directamente en Google Drive.</p>
+            </div>
+          </div>
+
+          <input type="file" #fileInput (change)="seleccionarArchivo($event)" class="file-input-hidden" />
+
+          <div class="upload-area">
+            <button type="button" (click)="fileInput.click()" class="secondary-button">
+              <i class="fa-solid fa-file-arrow-up"></i>
+              <span>Seleccionar Archivo</span>
+            </button>
+            <div class="selected-file">
+              <i class="fa-solid fa-file"></i>
+              <span>{{ nombreArchivo ? nombreArchivo : 'Ningún archivo seleccionado' }}</span>
+            </div>
+            <button type="button" (click)="subirArchivo()" class="primary-button">
+              <i class="fa-solid fa-upload"></i>
+              <span>Subir a Google Drive</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- 2. ACTUALIZAR PROFECO ACTUAL (DESCOMPRIMIR ZIP Y VACIAR CARPETA) -->
+        <section class="upload-card" style="margin-top: 20px;">
+          <div class="section-header">
+            <div class="section-icon" style="background: #be0f34; color: #fff;">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <div>
+              <h2>Actualizar Carpeta: Profeco Actual</h2>
+              <p>Sube un archivo ZIP para vaciar y descomprimir todo su contenido en la carpeta de Google Drive.</p>
+            </div>
+          </div>
+
+          <input type="file" #fileActualInput (change)="seleccionarArchivoActual($event)" accept=".zip" class="file-input-hidden" />
+
+          <div class="upload-area">
+            <button type="button" (click)="fileActualInput.click()" class="secondary-button">
+              <i class="fa-solid fa-file-zipper"></i>
+              <span>Seleccionar ZIP Actual</span>
+            </button>
+            <div class="selected-file">
+              <i class="fa-solid fa-file-zipper"></i>
+              <span>{{ nombreActualArchivo ? nombreActualArchivo : 'Ningún archivo ZIP seleccionado' }}</span>
+            </div>
+            <button type="button" (click)="actualizarProfecoActual()" class="primary-button">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Actualizar Profeco Actual</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- 3. ACTUALIZAR PROFECO HISTÓRICO (DESCOMPRIMIR ZIP Y VACIAR CARPETA) -->
+        <section class="upload-card" style="margin-top: 20px;">
+          <div class="section-header">
+            <div class="section-icon" style="background: #18181b; color: #fff;">
+              <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div>
+              <h2>Actualizar Carpeta: Profeco Histórico</h2>
+              <p>Sube un archivo ZIP para vaciar y descomprimir todo su contenido en la carpeta histórica de Google Drive.</p>
+            </div>
+          </div>
+
+          <input type="file" #fileHistoricoInput (change)="seleccionarArchivoHistorico($event)" accept=".zip" class="file-input-hidden" />
+
+          <div class="upload-area">
+            <button type="button" (click)="fileHistoricoInput.click()" class="secondary-button">
+              <i class="fa-solid fa-file-zipper"></i>
+              <span>Seleccionar ZIP Histórico</span>
+            </button>
+            <div class="selected-file">
+              <i class="fa-solid fa-file-zipper"></i>
+              <span>{{ nombreHistoricoArchivo ? nombreHistoricoArchivo : 'Ningún archivo ZIP seleccionado' }}</span>
+            </div>
+            <button type="button" (click)="actualizarProfecoHistorico()" class="primary-button">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Actualizar Histórico</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- TABLA DE ARCHIVOS -->
+        <section class="files-card" style="margin-top: 25px;">
+          <div class="files-header">
+            <div>
+              <h2>Archivos Disponibles en Google Drive</h2>
+              <p>Total de elementos: <strong>{{ archivos.length }}</strong></p>
+            </div>
+            <div class="files-counter">
+              <i class="fa-solid fa-file"></i>
+              <span>{{ archivos.length }}</span>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="files-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre del Archivo</th>
+                  <th>Tipo de Contenido</th>
+                  <th>Tamaño</th>
+                  <th>Fecha de Modificación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let archivo of archivosDisponibles; let i = index">
+  <td>{{ i + 1 }}</td>
+  <td>
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-file-csv text-red-500"></i>
+      <span class="font-semibold text-gray-800">{{ archivo.nombre }}</span>
+    </div>
+  </td>
+  <td>{{ archivo.tipo }}</td>
+  <td>{{ archivo.tamano }}</td>
+  <td>{{ archivo.fecha }}</td>
+</tr>
+
+                <tr *ngIf="archivos.length === 0">
+                  <td colspan="5" class="empty-state">
+                    <div class="empty-icon">
+                      <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <strong>No hay archivos registrados</strong>
+                    <span>Los archivos almacenados en Drive aparecerán aquí.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+</div>

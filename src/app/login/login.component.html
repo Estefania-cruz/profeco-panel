@@ -1,0 +1,92 @@
+<div class="login-view">
+    <!-- Fondo decorativo -->
+    <div class="login-background">
+        <div class="background-light background-light-left"></div>
+        <div class="background-light background-light-right"></div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="login-container">
+        <div class="login-card-shadow"></div>
+
+        <div class="login-card">
+            <!-- Línea superior roja -->
+            <div class="login-top-line"></div>
+
+            <!-- Encabezado y Logo -->
+            <div class="login-header">
+                <div class="login-logo-wrapper">
+                    <div class="login-logo">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+
+                <h1>Iniciar Sesión</h1>
+                <p>Ingrese sus credenciales para continuar</p>
+            </div>
+
+            <!-- Formulario -->
+            <form (ngSubmit)="login()" class="login-form">
+
+                <!-- Mensaje de error condicional -->
+                <div class="error-message" *ngIf="errorMensaje">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>{{ errorMensaje }}</span>
+                </div>
+
+                <!-- Campo Usuario / Correo -->
+                <div class="form-group">
+                    <label>Usuario o Correo</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input 
+                            type="text" 
+                            [(ngModel)]="usuario" 
+                            name="usuario"
+                            required
+                            placeholder="Ingrese su usuario"
+                        />
+                    </div>
+                </div>
+
+                <!-- Campo Contraseña -->
+                <div class="form-group">
+                    <div class="password-label">
+                        <label>Contraseña</label>
+                        <a routerLink="/recuperar" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <div class="input-wrapper password-wrapper">
+                        <i class="fa-solid fa-key"></i>
+                        <input 
+                            [type]="verPassword ? 'text' : 'password'" 
+                            [(ngModel)]="password" 
+                            name="password"
+                            required
+                            placeholder="••••••••"
+                        />
+                        <button 
+                            type="button" 
+                            (click)="togglePassword()" 
+                            class="password-toggle"
+                        >
+                            <i [class]="verPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botón Iniciar Sesión -->
+                <button type="submit" class="login-button">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar</span>
+                </button>
+
+            </form>
+
+            <!-- Pie de tarjeta -->
+            <div class="login-footer">
+                <span>Plataforma Segura PROFECO</span>
+            </div>
+        </div>
+    </div>
+</div>

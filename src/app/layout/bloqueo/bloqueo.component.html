@@ -1,0 +1,377 @@
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [ngClass]="menuOpen ? 'sidebar-open' : 'sidebar-hidden'">
+
+    <div class="sidebar-top">
+
+      <!-- LOGO -->
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <div>
+          <div class="brand-name">EFECTIVALE</div>
+          <div class="brand-subtitle">GESTIÓN</div>
+        </div>
+      </div>
+
+      <!-- MENÚ -->
+      <nav class="navigation">
+
+        <a
+            routerLink="/dashboard"
+            class="nav-item">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            <span>
+              Dashboard General
+            </span>
+
+          </a>
+
+        <a routerLink="/profeco" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>PROFECO ZIP</span>
+        </a>
+
+        <a routerLink="/desbloqueo" class="nav-item">
+          <i class="fa-solid fa-lock-open"></i>
+          <span>Desbloqueo</span>
+        </a>
+
+        <a routerLink="/bloqueo" class="nav-item active">
+          <i class="fa-solid fa-lock"></i>
+          <span>Bloqueo</span>
+        </a>
+
+        <a routerLink="/match" class="nav-item">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>MATCH Inteligente</span>
+        </a>
+
+        <!-- <a routerLink="/correo" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Enviar Correo</span>
+        </a>-->
+
+      </nav>
+
+    </div>
+
+    <!-- FOOTER SIDEBAR -->
+    <div class="sidebar-footer">
+
+      <div class="connection-status">
+        <span class="status-dot"></span>
+        <span>n8n Webhook: <strong>Online</strong></span>
+      </div>
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="logout()">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Cerrar Sesión
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- CONTENIDO -->
+  <div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+      <div class="header-left">
+
+        <button
+          type="button"
+          class="mobile-menu-button"
+          (click)="toggleMenu()">
+
+          <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="page-title-container">
+
+          <div class="title-line"></div>
+
+          <div>
+            <h1>Gestión de Bloqueos</h1>
+            <p>Administración y control de números bloqueados</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <button
+          type="button"
+          (click)="exportarExcel()"
+          class="export-button">
+
+          <i class="fa-solid fa-file-excel"></i>
+
+          <span>
+            Exportar Excel
+          </span>
+
+        </button>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="content">
+
+    <!-- ===================================================
+     FORMULARIO
+     =================================================== -->
+<section class="card register-card">
+  <div class="card-header">
+    <div class="section-icon">
+      <i class="fa-solid fa-plus"></i>
+    </div>
+
+    <div class="card-header-text">
+      <h2>Registrar Nuevo Bloqueo</h2>
+      <p>Agrega un número para incorporarlo al listado de bloqueos.</p>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <form
+    (ngSubmit)="guardarBloqueo()"
+    class="blocking-form"
+  >
+    <!-- NUMERO -->
+    <div class="form-group">
+      <label for="numeroBloqueo">NÚMERO</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-phone"></i>
+        <input
+          id="numeroBloqueo"
+          type="text"
+          [(ngModel)]="numero"
+          name="numero"
+          required
+          autocomplete="off"
+          placeholder="Ej. 5512345678"
+        />
+      </div>
+    </div>
+
+    <!-- SOLICITANTE -->
+    <div class="form-group">
+      <label for="solicitanteBloqueo">SOLICITANTE</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-user"></i>
+        <input
+          id="solicitanteBloqueo"
+          type="text"
+          [(ngModel)]="solicitante"
+          name="solicitante"
+          required
+          autocomplete="off"
+          placeholder="Nombre del solicitante"
+        />
+      </div>
+    </div>
+
+    <!-- MOTIVO -->
+    <div class="form-group">
+      <label for="motivoBloqueo">MOTIVO</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-comment"></i>
+        <input
+          id="motivoBloqueo"
+          type="text"
+          [(ngModel)]="motivo"
+          name="motivo"
+          required
+          autocomplete="off"
+          placeholder="Motivo del bloqueo"
+        />
+      </div>
+    </div>
+
+    <!-- GUARDAR -->
+    <div class="form-button-container">
+      <button
+        type="submit"
+        class="save-button"
+      >
+        <i class="fa-solid fa-plus"></i>
+        <span>Guardar Bloqueo</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+
+      <!-- ===================================================
+     TABLA
+     =================================================== -->
+<section class="card table-card">
+  <div class="table-header">
+    <div class="table-title">
+      <div class="table-icon">
+        <i class="fa-solid fa-list"></i>
+      </div>
+      <div>
+        <h2>Bloqueos Registrados</h2>
+        <p>Total de elementos: <strong>{{ bloqueos.length | number }}</strong></p>
+      </div>
+    </div>
+
+    <div >
+      <span>Activo</span>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="blocking-table">
+      <thead>
+        <tr>
+          <th class="col-index">#</th>
+          <th>NÚMERO</th>
+          <th>MOTIVO</th>
+          <th>SOLICITANTE</th>
+          <th>FECHA</th>
+          <th class="actions-header">ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- DATOS PAGINADOS -->
+        <tr *ngFor="let item of bloqueosPaginados; let i = index">
+          <td class="number-column col-index">
+            {{ (paginaActualBloqueos - 1) * registrosPorPaginaBloqueos + i + 1 }}
+          </td>
+          <td class="phone-column">
+            {{ item.numero }}
+          </td>
+          <td class="reason-column">
+            {{ item.motivo }}
+          </td>
+          <td class="applicant-column">
+            {{ item.solicitante }}
+          </td>
+          <td class="date-column">
+            {{
+              item.fechaSolicitud && item.fechaSolicitud !== 'N/A'
+                ? (item.fechaSolicitud | date:'medium')
+                : 'N/A'
+            }}
+          </td>
+          <td class="actions-cell">
+            <div class="actions">
+              <button type="button" class="edit-button" (click)="editar(item)">
+                <i class="fa-solid fa-pen"></i>
+                <span>Editar</span>
+              </button>
+              <button
+                type="button"
+                class="delete-button"
+                (click)="eliminar(item.id || item.idDesbloqueo)"
+              >
+                <i class="fa-solid fa-trash"></i>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- SIN DATOS -->
+        <tr *ngIf="bloqueos.length === 0">
+          <td colspan="6" class="empty-state">
+            <div class="empty-icon">
+              <i class="fa-solid fa-inbox"></i>
+            </div>
+            <strong>No hay bloqueos registrados actualmente</strong>
+            <span>Los números bloqueados aparecerán aquí cuando se registren.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Paginación Profesional -->
+    <div class="pagination-footer" *ngIf="bloqueos.length > 0">
+      <span class="pagination-info">
+        Mostrando
+        <strong>{{ (paginaActualBloqueos - 1) * registrosPorPaginaBloqueos + 1 }}</strong>
+        a
+        <strong>{{ mathMin(paginaActualBloqueos * registrosPorPaginaBloqueos, bloqueos.length) }}</strong>
+        de
+        <strong>{{ bloqueos.length | number }}</strong>
+        registros
+      </span>
+
+      <div class="pagination-controls">
+        <button
+          type="button"
+          (click)="cambiarPaginaBloqueos(1)"
+          [disabled]="paginaActualBloqueos === 1"
+          class="page-btn"
+          title="Primera"
+        >
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+        <button
+          type="button"
+          (click)="cambiarPaginaBloqueos(paginaActualBloqueos - 1)"
+          [disabled]="paginaActualBloqueos === 1"
+          class="page-btn"
+          title="Anterior"
+        >
+          <i class="fa-solid fa-angle-left"></i>
+        </button>
+
+        <button
+          type="button"
+          *ngFor="let p of obtenerPaginasVisiblesBloqueos()"
+          (click)="cambiarPaginaBloqueos(p)"
+          [class.active]="p === paginaActualBloqueos"
+          class="page-btn number-btn"
+        >
+          {{ p }}
+        </button>
+
+        <button
+          type="button"
+          (click)="cambiarPaginaBloqueos(paginaActualBloqueos + 1)"
+          [disabled]="paginaActualBloqueos === totalPaginasBloqueos"
+          class="page-btn"
+          title="Siguiente"
+        >
+          <i class="fa-solid fa-angle-right"></i>
+        </button>
+        <button
+          type="button"
+          (click)="cambiarPaginaBloqueos(totalPaginasBloqueos)"
+          [disabled]="paginaActualBloqueos === totalPaginasBloqueos"
+          class="page-btn"
+          title="Última"
+        >
+          <i class="fa-solid fa-angles-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+  </div>
+
+</div>

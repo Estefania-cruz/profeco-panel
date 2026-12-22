@@ -1,0 +1,542 @@
+<div id="view-dashboard" class="dashboard-view">
+
+  <div class="app-shell">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside id="app-sidebar" class="app-sidebar">
+
+      <div class="sidebar-content">
+
+        <!-- LOGO -->
+        <div class="sidebar-header">
+          <div class="logo-icon">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+
+          <div class="logo-text">
+            <strong>EFECTIVALE</strong>
+            <span>GESTIÓN</span>
+          </div>
+        </div>
+
+        <!-- MENÚ -->
+        <nav class="sidebar-nav">
+
+          <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span>Dashboard General</span>
+          </a>
+
+          <a routerLink="/profeco" routerLinkActive="active" class="nav-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+            </svg>
+            <span>PROFECO ZIP</span>
+          </a>
+
+          <a routerLink="/desbloqueo" routerLinkActive="active" class="nav-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+            </svg>
+            <span>Desbloqueo</span>
+          </a>
+
+          <a routerLink="/bloqueo" routerLinkActive="active" class="nav-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z" />
+            </svg>
+            <span>Bloqueo</span>
+          </a>
+
+          <a routerLink="/match" routerLinkActive="active" class="nav-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+            </svg>
+            <span>MATCH Inteligente</span>
+          </a>
+
+          <!-- <a routerLink="/correo" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Enviar Correo</span>
+        </a>-->
+
+        </nav>
+      </div>
+
+      <!-- FOOTER SIDEBAR -->
+      <div class="sidebar-footer">
+
+        <div class="webhook-status">
+          <span class="status-dot"></span>
+          <span>n8n Webhook: <strong>Online</strong></span>
+        </div>
+
+        <button type="button" (click)="logout()" class="logout-button">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <main class="main-pane">
+
+      <!-- HEADER -->
+      <header class="top-header">
+
+        <div class="header-title">
+          <div class="title-line"></div>
+
+          <div>
+            <h1>Dashboard General</h1>
+            <p>Administración y control de operaciones</p>
+          </div>
+        </div>
+
+        <!-- BUSCADOR -->
+       
+
+
+      </header>
+
+      <!-- CONTENIDO SCROLLABLE -->
+      <div class="content-scroll">
+
+       <!-- =========================================================
+     GRID DE TARJETAS SUPERIORES (FINO Y SIMÉTRICO)
+========================================================== -->
+<section
+  class="statistics-grid"
+  style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+  "
+>
+  <!-- BLOQUEOS -->
+  <article
+    class="stat-card selia-magic-tile selia-kpi-card"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      --accent: #ef4444;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fffafa 100%);
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #ef4444;
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    "
+  >
+    <div class="stat-info" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">
+        Bloqueos Activos
+      </span>
+      <strong style="font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.1; font-variant-numeric: tabular-nums;">
+        {{ totalBloqueos | number }}
+      </strong>
+      <span style="font-size: 11px; color: #ef4444; font-weight: 600; margin-top: 2px;">
+        Control de restricciones
+      </span>
+    </div>
+
+    <div
+      class="stat-icon red"
+      style="
+        position: relative;
+        z-index: 1;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      "
+    >
+      <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: currentColor;">
+        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z" />
+      </svg>
+    </div>
+  </article>
+
+  <!-- DESBLOQUEOS -->
+  <article
+    class="stat-card selia-magic-tile selia-kpi-card"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      --accent: #10b981;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fefb 100%);
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #10b981;
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    "
+  >
+    <div class="stat-info" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">
+        Desbloqueos
+      </span>
+      <strong style="font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.1; font-variant-numeric: tabular-nums;">
+        {{ totalDesbloqueos | number }}
+      </strong>
+      <span style="font-size: 11px; color: #059669; font-weight: 600; margin-top: 2px;">
+        Liberaciones registradas
+      </span>
+    </div>
+
+    <div
+      class="stat-icon green"
+      style="
+        position: relative;
+        z-index: 1;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #059669;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      "
+    >
+      <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: currentColor;">
+        <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z" />
+      </svg>
+    </div>
+  </article>
+
+  <!-- NUEVOS REGISTROS PROFECO (DINÁMICO DE PYTHON) -->
+  <article
+    class="stat-card selia-magic-tile selia-kpi-card"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      --accent: #0284c7;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #0284c7;
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    "
+  >
+    <div class="stat-info" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">
+        Nuevos PROFECO
+      </span>
+      <strong style="font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.1; font-variant-numeric: tabular-nums;">
+        {{ totalNuevosPROFECO | number }}
+      </strong>
+      <span style="font-size: 11px; color: #0284c7; font-weight: 600; margin-top: 2px;">
+        Sincronizados en Drive
+      </span>
+    </div>
+
+    <div
+      class="stat-icon green"
+      style="
+        position: relative;
+        z-index: 1;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        color: #0284c7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      "
+    >
+      <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: currentColor;">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+      </svg>
+    </div>
+  </article>
+</section>
+
+<!-- =========================================================
+     SECCIÓN DE GRÁFICAS + TARJETA INFORMATIVA EJECUTIVA
+========================================================== -->
+<section
+  class="charts-grid"
+  style="
+    display: grid;
+    grid-template-columns: repeat(2, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  "
+>
+  <!-- GRÁFICA 1: TENDENCIA DE LÍNEAS (ANCHO COMPLETO) -->
+  <article
+    class="chart-card selia-magic-tile"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.1);
+      grid-column: 1 / -1;
+      overflow: hidden;
+    "
+  >
+    <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <h3 style="margin: 0; font-size: 16.5px; font-weight: 700; color: #0f172a;">Tendencia Operativa Mensual</h3>
+        <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">Evolución de Bloqueos, Desbloqueos y Nuevos PROFECO</p>
+      </div>
+      <span style="font-size: 11.5px; font-weight: 600; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; padding: 4px 11px; border-radius: 999px;">
+        ● Tiempo real
+      </span>
+    </div>
+    <div style="position: relative; z-index: 1; height: 280px; width: 100%;">
+      <canvas #lineChartCanvas></canvas>
+    </div>
+  </article>
+
+  <!-- GRÁFICA 2: DISTRIBUCIÓN (DONA) -->
+  <article
+    class="chart-card selia-magic-tile"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    "
+  >
+    <div style="position: relative; z-index: 1; margin-bottom: 14px;">
+      <h3 style="margin: 0; font-size: 16.5px; font-weight: 700; color: #0f172a;">Proporción Actual</h3>
+      <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">Distribución porcentual del total</p>
+    </div>
+    <div style="position: relative; z-index: 1; height: 265px; width: 100%;">
+      <canvas #doughnutChartCanvas></canvas>
+    </div>
+  </article>
+
+  <!-- GRÁFICA 3: COMPARATIVA EN BARRAS -->
+  <article
+    class="chart-card selia-magic-tile"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    "
+  >
+    <div style="position: relative; z-index: 1; margin-bottom: 14px;">
+      <h3 style="margin: 0; font-size: 16.5px; font-weight: 700; color: #0f172a;">Comparativa por Categoría</h3>
+      <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">Volumen acumulado por operación</p>
+    </div>
+    <div style="position: relative; z-index: 1; height: 265px; width: 100%;">
+      <canvas #barChartCanvas></canvas>
+    </div>
+  </article>
+
+  <!-- TARJETA INFORMATIVA: RESUMEN EJECUTIVO & UNICIDAD (LLENA EL ESPACIO INFERIOR) -->
+  <article
+    class="chart-card selia-magic-tile"
+    (mousemove)="onSpotlightMove($event)"
+    style="
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #be0f34;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    "
+  >
+    <div style="position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+      <div>
+        <h3 style="margin: 0; font-size: 16.5px; font-weight: 700; color: #0f172a;">
+          Resumen Operativo &amp; Unicidad
+        </h3>
+        <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">
+          Lectura consolidada de solicitudes, registros únicos y depuración PROFECO
+        </p>
+      </div>
+      <span
+        style="
+          font-size: 11px;
+          font-weight: 700;
+          background: #eff6ff;
+          color: #1d4ed8;
+          border: 1px solid #bfdbfe;
+          padding: 4px 10px;
+          border-radius: 999px;
+          white-space: nowrap;
+        "
+      >
+        EN VIVO
+      </span>
+    </div>
+
+    <div style="position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px;">
+        <span style="font-size: 11px; color: #64748b; display: block;">Total Solicitudes</span>
+        <strong style="font-size: 16px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums;">
+          {{ totalSolicitudes | number }}
+        </strong>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px;">
+        <span style="font-size: 11px; color: #64748b; display: block;">Únicos PROFECO</span>
+        <strong style="font-size: 16px; font-weight: 800; color: #0284c7; font-variant-numeric: tabular-nums;">
+          {{ totalUnicos | number }}
+        </strong>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px;">
+        <span style="font-size: 11px; color: #64748b; display: block;">Duplicados Limpios</span>
+        <strong style="font-size: 16px; font-weight: 800; color: #16a34a; font-variant-numeric: tabular-nums;">
+          {{ repetidos | number }}
+        </strong>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px;">
+        <span style="font-size: 11px; color: #64748b; display: block;">Nuevos Lote</span>
+        <strong style="font-size: 16px; font-weight: 800; color: #be0f34; font-variant-numeric: tabular-nums;">
+          {{ totalNuevosPROFECO | number }}
+        </strong>
+      </div>
+    </div>
+
+    <div style="position: relative; z-index: 1;">
+      <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-bottom: 6px;">
+        <span>Cobertura de registros únicos en histórico</span>
+        <strong>{{ totalConRepetidos > 0 ? ((totalUnicos / totalConRepetidos) * 100 | number:'1.0-1') : 0 }}%</strong>
+      </div>
+      <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+        <div
+          [style.width.%]="totalConRepetidos > 0 ? ((totalUnicos / totalConRepetidos) * 100) : 0"
+          style="height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); border-radius: 999px; transition: width 0.4s ease;"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      style="
+        position: relative;
+        z-index: 1;
+        background: #f1f5f9;
+        border-left: 3px solid #0284c7;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 12px;
+        color: #334155;
+        line-height: 1.45;
+      "
+    >
+      La tendencia muestra la actividad diaria de bloqueos y desbloqueos; la barra resume qué proporción del histórico corresponde a números únicos depurados.
+    </div>
+  </article>
+</section>
+
+<style>
+  .selia-magic-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      rgba(56, 189, 248, 0.13),
+      rgba(190, 15, 52, 0.05) 45%,
+      transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .selia-magic-tile:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 14px 26px -12px rgba(15, 23, 42, 0.14);
+  }
+
+  .selia-magic-tile:hover::before {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .charts-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

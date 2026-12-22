@@ -1,0 +1,1356 @@
+/* =========================================================
+   CORREO
+   Efectivale
+   Diseño basado en el CSS principal aprobado
+   ========================================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202020;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.correo-view {
+
+  --primary: #be0f34;
+  --primary-dark: #a80d2d;
+
+  --border: #9c9898d3;
+  --border-light: #b8b8b8;
+
+  --background: #cdd0d173;
+  --surface: #ffffff;
+
+  --text: #202020;
+  --text-secondary: #5f5f5f;
+  --text-muted: #777777;
+
+  --green: #168653;
+
+  width: 100%;
+  height: 100vh;
+
+  background: var(--background);
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+.correo-view *,
+.correo-view *::before,
+.correo-view *::after {
+  box-sizing: border-box;
+}
+
+.correo-view button,
+.correo-view input,
+.correo-view textarea {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+
+.correo-view .app-shell {
+
+  display: flex;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: var(--background);
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.correo-view .app-sidebar {
+
+  width: 250px;
+  min-width: 250px;
+
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background: #ffffff;
+
+  border-right: 1px solid var(--border);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SIDEBAR HEADER
+   ========================================================= */
+
+.correo-view .sidebar-header {
+
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 24px;
+
+  gap: 12px;
+}
+
+
+.correo-view .logo-icon {
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff3f5;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+
+  border-radius: 9px;
+}
+
+
+.correo-view .logo-icon i {
+  font-size: 18px;
+}
+
+
+.correo-view .logo-text {
+
+  display: flex;
+  flex-direction: column;
+
+  line-height: 1.1;
+}
+
+
+.correo-view .logo-text strong {
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  color: #313030;
+
+  letter-spacing: .3px;
+}
+
+
+.correo-view .logo-text span {
+
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  color: #888888;
+
+  letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.correo-view .sidebar-nav {
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 18px 14px;
+
+  gap: 5px;
+}
+
+
+.correo-view .nav-item {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 45px;
+
+  padding: 0 14px;
+
+  gap: 12px;
+
+  color: #505050;
+
+  text-decoration: none;
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+
+.correo-view .nav-item i {
+
+  width: 18px;
+
+  font-size: 16px;
+
+  text-align: center;
+
+  flex-shrink: 0;
+}
+
+
+.correo-view .nav-item:hover {
+
+  background: #f5f5f5;
+
+  color: #818181;
+
+  border-color: #d0d0d0;
+}
+
+
+/* =========================================================
+   ACTIVO
+   ========================================================= */
+
+.correo-view .nav-item.active {
+
+  background: #fff1f4;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+}
+
+
+.correo-view .nav-item.active::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: -1px;
+
+  top: 5px;
+
+  bottom: 5px;
+
+  width: 3px;
+
+  background: var(--primary);
+
+  border-radius: 0 3px 3px 0;
+}
+
+
+/* =========================================================
+   FOOTER SIDEBAR
+   ========================================================= */
+
+.correo-view .sidebar-footer {
+
+  padding: 18px;
+
+  border-top: 1px solid var(--border);
+}
+
+
+.correo-view .webhook-status {
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  color: #6a6a6a;
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+
+.correo-view .webhook-status strong {
+  color: var(--green);
+}
+
+
+.correo-view .status-dot {
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: #1db878;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 3px #e4f7ef;
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.correo-view .logout-button {
+
+  width: 100%;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  background: #fff3f5;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+
+.correo-view .logout-button:hover {
+  background: #ffe5ea;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.correo-view .main-pane {
+
+  flex: 1;
+
+  min-width: 0;
+
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+
+  background: var(--background);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.correo-view .top-header {
+
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 30px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid var(--border);
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 10;
+}
+
+
+.correo-view .header-title {
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.correo-view .title-line {
+
+  width: 4px;
+  height: 34px;
+
+  background: var(--primary);
+
+  border-radius: 3px;
+}
+
+
+.correo-view .header-title h1 {
+
+  margin: 0;
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  color: #202020;
+}
+
+
+.correo-view .header-title p {
+
+  margin: 4px 0 0;
+
+  font-size: 14px;
+
+  color: #777777;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.correo-view .content-scroll {
+
+  width: 100%;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 25px;
+}
+
+
+/* =========================================================
+   INFO CARD
+   ========================================================= */
+
+.correo-view .info-card,
+.correo-view .mail-card,
+.correo-view .status-card {
+
+  width: 100%;
+
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .04);
+}
+
+
+.correo-view .info-card,
+.correo-view .mail-card {
+
+  padding: 24px;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.correo-view .section-header {
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding-bottom: 18px;
+
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+
+.correo-view .section-icon {
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff1f4;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+
+  border-radius: 9px;
+
+  flex-shrink: 0;
+}
+
+
+.correo-view .section-icon i {
+  font-size: 18px;
+}
+
+
+.correo-view .section-header h2 {
+
+  margin: 0;
+
+  color: #292929;
+
+  font-size: 16px;
+
+  font-weight: 800;
+}
+
+
+.correo-view .section-header p {
+
+  margin: 5px 0 0;
+
+  color: #777777;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   INFO CONTENT
+   ========================================================= */
+
+.correo-view .info-content {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+}
+
+
+.correo-view .info-item {
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #f7f8f8;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+}
+
+
+.correo-view .info-icon {
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #fff1f4;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+
+  border-radius: 7px;
+}
+
+
+.correo-view .info-icon i {
+  font-size: 14px;
+}
+
+
+.correo-view .info-item strong {
+
+  display: block;
+
+  color: #3d3d3d;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+.correo-view .info-item span {
+
+  display: block;
+
+  margin-top: 4px;
+
+  color: #777777;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.correo-view .mail-form {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+
+.correo-view .form-group {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+
+.correo-view .full-width {
+  grid-column: 1 / -1;
+}
+
+
+.correo-view .form-group label {
+
+  color: #4a4a4a;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: .5px;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.correo-view .input-wrapper {
+
+  position: relative;
+
+  width: 100%;
+}
+
+
+.correo-view .input-wrapper i {
+
+  position: absolute;
+
+  left: 14px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #888888;
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+
+.correo-view .input-wrapper input {
+
+  width: 100%;
+
+  height: 42px;
+
+  padding: 0 14px 0 40px;
+
+  background: #ffffff;
+
+  color: #333333;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  transition: .2s ease;
+}
+
+
+.correo-view .input-wrapper input:focus {
+
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 3px rgba(190, 15, 52, .08);
+}
+
+
+.correo-view .input-wrapper input::placeholder,
+.correo-view textarea::placeholder {
+
+  color: #999999;
+}
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.correo-view .textarea-wrapper {
+
+  position: relative;
+}
+
+
+.correo-view .textarea-wrapper i {
+
+  position: absolute;
+
+  left: 14px;
+
+  top: 15px;
+
+  color: #888888;
+
+  font-size: 14px;
+}
+
+
+.correo-view .textarea-wrapper textarea {
+
+  width: 100%;
+
+  min-height: 145px;
+
+  padding: 12px 14px 12px 40px;
+
+  resize: vertical;
+
+  background: #ffffff;
+
+  color: #333333;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  transition: .2s ease;
+}
+
+
+.correo-view .textarea-wrapper textarea:focus {
+
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 3px rgba(190, 15, 52, .08);
+}
+
+
+/* =========================================================
+   FILE SECTIONS
+   ========================================================= */
+
+.correo-view .files-section {
+
+  padding: 18px;
+
+  background: #f7f8f8;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+}
+
+
+.correo-view .files-section-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 15px;
+}
+
+
+.correo-view .files-section-icon {
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff1f4;
+
+  color: var(--primary);
+
+  border: 1px solid #e2a1ae;
+
+  border-radius: 7px;
+
+  flex-shrink: 0;
+}
+
+
+.correo-view .files-section-icon i {
+  font-size: 14px;
+}
+
+
+.correo-view .files-section-header h3 {
+
+  margin: 0;
+
+  color: #3d3d3d;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+.correo-view .files-section-header p {
+
+  margin: 3px 0 0;
+
+  color: #777777;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   ARCHIVOS AUTOMÁTICOS
+   ========================================================= */
+
+.correo-view .automatic-files {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+
+.correo-view .automatic-file {
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 13px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  color: #555555;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.correo-view .automatic-file i {
+
+  color: var(--primary);
+
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   ARCHIVOS ADICIONALES
+   ========================================================= */
+
+.correo-view .additional-files {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.correo-view .additional-files input[type="file"] {
+  display: none;
+}
+
+
+.correo-view .file-select-button {
+
+  height: 40px;
+
+  padding: 0 16px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  background: #ffffff;
+
+  color: #555555;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+
+.correo-view .file-select-button:hover {
+
+  background: #eeeeee;
+
+  color: #333333;
+}
+
+
+.correo-view .file-select-button i {
+
+  color: var(--primary);
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.correo-view .form-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  padding-top: 4px;
+}
+
+
+.correo-view .send-button {
+
+  min-width: 170px;
+
+  height: 42px;
+
+  padding: 0 20px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  background: var(--primary);
+
+  color: #ffffff;
+
+  border: 1px solid var(--primary);
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+
+.correo-view .send-button:hover {
+
+  background: var(--primary-dark);
+
+  border-color: var(--primary-dark);
+}
+
+
+.correo-view .send-button:disabled {
+
+  opacity: .55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.correo-view .status-card {
+
+  padding: 20px 24px;
+}
+
+
+.correo-view .status-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 15px;
+}
+
+
+.correo-view .status-icon {
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e9f8f1;
+
+  color: var(--green);
+
+  border: 1px solid #a8dfc5;
+
+  border-radius: 8px;
+}
+
+
+.correo-view .status-icon i {
+  font-size: 17px;
+}
+
+
+.correo-view .status-header h2 {
+
+  margin: 0;
+
+  color: #292929;
+
+  font-size: 15px;
+
+  font-weight: 800;
+}
+
+
+.correo-view .status-header p {
+
+  margin: 4px 0 0;
+
+  color: #777777;
+
+  font-size: 13px;
+}
+
+
+.correo-view .status-message {
+
+  padding: 13px 15px;
+
+  background: #f3faf7;
+
+  color: #47705d;
+
+  border: 1px solid #c6e8d7;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.correo-view .main-pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+
+.correo-view .main-pane::-webkit-scrollbar-track {
+  background: #e5e8e9;
+}
+
+
+.correo-view .main-pane::-webkit-scrollbar-thumb {
+
+  background: #a5a5a5;
+
+  border-radius: 10px;
+}
+
+
+.correo-view .main-pane::-webkit-scrollbar-thumb:hover {
+  background: #818181;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .correo-view .info-content {
+
+    grid-template-columns: 1fr;
+  }
+
+
+  .correo-view .automatic-files {
+
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .correo-view .app-sidebar {
+
+    width: 220px;
+
+    min-width: 220px;
+  }
+
+
+  .correo-view .content-scroll {
+
+    padding: 22px;
+  }
+
+
+  .correo-view .mail-form {
+
+    grid-template-columns: 1fr;
+  }
+
+
+  .correo-view .full-width {
+
+    grid-column: 1;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .correo-view .app-shell {
+
+    display: block;
+
+    overflow-y: auto;
+  }
+
+
+  .correo-view .app-sidebar {
+
+    width: 100%;
+
+    min-width: 100%;
+
+    height: auto;
+  }
+
+
+  .correo-view .sidebar-nav {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .correo-view .sidebar-footer {
+
+    display: none;
+  }
+
+
+  .correo-view .main-pane {
+
+    height: auto;
+
+    overflow: visible;
+  }
+
+
+  .correo-view .top-header {
+
+    position: relative;
+
+    padding: 15px 18px;
+  }
+
+
+  .correo-view .header-title h1 {
+
+    font-size: 17px;
+  }
+
+
+  .correo-view .content-scroll {
+
+    padding: 18px;
+  }
+
+
+  .correo-view .info-card,
+  .correo-view .mail-card {
+
+    padding: 18px;
+  }
+
+
+  .correo-view .section-header {
+
+    align-items: flex-start;
+  }
+
+
+  .correo-view .form-actions {
+
+    justify-content: stretch;
+  }
+
+
+  .correo-view .send-button {
+
+    width: 100%;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .correo-view .sidebar-nav {
+
+    grid-template-columns: 1fr;
+  }
+
+
+  .correo-view .header-title p {
+
+    display: none;
+  }
+
+
+  .correo-view .additional-files {
+
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+
+  .correo-view .file-select-button {
+
+    width: 100%;
+  }
+
+}

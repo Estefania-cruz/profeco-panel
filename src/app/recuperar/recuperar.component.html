@@ -1,0 +1,288 @@
+<div class="password-page">
+
+    <!-- FONDO DECORATIVO -->
+    <div class="background-light background-light-left"></div>
+    <div class="background-light background-light-right"></div>
+
+
+    <!-- CONTENEDOR -->
+    <div class="password-container">
+
+        <!-- HALO -->
+        <div class="card-halo"></div>
+
+
+        <!-- TARJETA -->
+        <div class="password-card">
+
+            <!-- LÍNEA SUPERIOR -->
+            <div class="card-top-line"></div>
+
+
+            <!-- ENCABEZADO -->
+            <div class="password-header">
+
+                <!-- ICONO -->
+                <div class="icon-wrapper">
+
+                    <div class="icon-halo"></div>
+
+                    <div class="password-icon">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- TÍTULO -->
+                <h1>
+                    Restablecer contraseña
+                </h1>
+
+
+                <!-- DESCRIPCIÓN -->
+                <p>
+                    Ingresa tu correo institucional y crea una nueva contraseña.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form
+                (ngSubmit)="actualizarPassword()"
+                class="password-form">
+
+
+                <!-- CORREO -->
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-envelope input-icon"></i>
+
+                        <input
+                            id="correo"
+                            type="email"
+                            [(ngModel)]="correo"
+                            name="correo"
+                            required
+                            autocomplete="email"
+                            placeholder="usuario@efectivale.com.mx">
+
+                    </div>
+
+                </div>
+
+
+                <!-- NUEVA CONTRASEÑA -->
+                <div class="form-group">
+
+                    <label for="nuevaPassword">
+                        Nueva contraseña
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+
+                        <input
+                            id="nuevaPassword"
+                            [type]="verPassword ? 'text' : 'password'"
+                            [(ngModel)]="nuevaPassword"
+                            name="nuevaPassword"
+                            required
+                            autocomplete="new-password"
+                            placeholder="Ingresa tu nueva contraseña">
+
+
+                        <!-- MOSTRAR / OCULTAR -->
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            (click)="togglePassword()"
+                            [attr.aria-label]="verPassword
+                                ? 'Ocultar contraseña'
+                                : 'Mostrar contraseña'">
+
+                            <i
+                                [class]="verPassword
+                                    ? 'fa-solid fa-eye-slash'
+                                    : 'fa-solid fa-eye'">
+                            </i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- REQUISITOS -->
+                    <div class="password-requirements">
+
+                        <div class="requirements-title">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            <span>
+                                Requisitos de contraseña
+                            </span>
+
+                        </div>
+
+
+                        <!-- LONGITUD -->
+                        <div
+                            class="requirement"
+                            [ngClass]="tieneLongitud
+                                ? 'requirement-valid'
+                                : 'requirement-invalid'">
+
+                            <i
+                                [class]="tieneLongitud
+                                    ? 'fa-solid fa-circle-check'
+                                    : 'fa-regular fa-circle'">
+                            </i>
+
+                            <span>
+                                Mínimo 10 caracteres
+                            </span>
+
+                        </div>
+
+
+                        <!-- MAYÚSCULA -->
+                        <div
+                            class="requirement"
+                            [ngClass]="tieneMayuscula
+                                ? 'requirement-valid'
+                                : 'requirement-invalid'">
+
+                            <i
+                                [class]="tieneMayuscula
+                                    ? 'fa-solid fa-circle-check'
+                                    : 'fa-regular fa-circle'">
+                            </i>
+
+                            <span>
+                                Al menos una letra mayúscula
+                            </span>
+
+                        </div>
+
+
+                        <!-- NÚMERO -->
+                        <div
+                            class="requirement"
+                            [ngClass]="tieneNumero
+                                ? 'requirement-valid'
+                                : 'requirement-invalid'">
+
+                            <i
+                                [class]="tieneNumero
+                                    ? 'fa-solid fa-circle-check'
+                                    : 'fa-regular fa-circle'">
+                            </i>
+
+                            <span>
+                                Al menos un número
+                            </span>
+
+                        </div>
+
+
+                        <!-- SÍMBOLO -->
+                        <div
+                            class="requirement"
+                            [ngClass]="tieneSimbolo
+                                ? 'requirement-valid'
+                                : 'requirement-invalid'">
+
+                            <i
+                                [class]="tieneSimbolo
+                                    ? 'fa-solid fa-circle-check'
+                                    : 'fa-regular fa-circle'">
+                            </i>
+
+                            <span>
+                                Al menos un símbolo especial
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR -->
+                <div
+                    *ngIf="errorMensaje"
+                    class="error-message">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>
+                        {{ errorMensaje }}
+                    </span>
+
+                </div>
+
+
+                <!-- BOTÓN -->
+                <button
+                    type="submit"
+                    class="update-button"
+                    [disabled]="loading || !esValida()">
+
+                    <i
+                        *ngIf="loading"
+                        class="fa-solid fa-spinner fa-spin">
+                    </i>
+
+
+                    <i
+                        *ngIf="!loading"
+                        class="fa-solid fa-key">
+                    </i>
+
+
+                    <span>
+                        {{
+                            loading
+                                ? 'Actualizando...'
+                                : 'Actualizar contraseña'
+                        }}
+                    </span>
+
+                </button>
+
+
+                <!-- REGRESAR -->
+                <div class="back-login">
+
+                    <a routerLink="/login">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        <span>
+                            Regresar al inicio de sesión
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
